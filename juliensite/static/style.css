@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  font-family: "Futura", "Trebuchet MS", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #050816;
+  color: #f5f4ff;
+}
+
+.home-page {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.links a {
+  color: #b8c4ff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.project-page {
+  cursor: none;
+  background: radial-gradient(circle at top, #1a2340 0%, #050816 68%);
+}
+
+#cursor-stage {
+  position: fixed;
+  inset: 0;
+}
+
+#particle-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
