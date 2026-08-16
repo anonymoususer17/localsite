@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yes, I am looking for a job</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #111;
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 48px 24px 60px;
+      }
+
+      h1 {
+        margin: 0 0 24px;
+        text-align: center;
+        font-size: clamp(28px, 3vw, 42px);
+        font-weight: 700;
+      }
+
+      .cv-frame {
+        width: 100%;
+        min-height: 1180px;
+        border: 0;
+        background: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Yes, I am looking for a job</h1>
+      <iframe class="cv-frame" src="{{ url_for('serve_cv') }}" title="CV PDF"></iframe>
+    </div>
+  </body>
+</html>

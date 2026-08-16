@@ -1,11 +1,12 @@
 import os
+import random
 from . import db
 from . import auth
 from . import blog
-from flask import Flask
+from flask import Flask, render_template, send_from_directory
+
 
 def create_app(test_config=None):
-    # create and configure the app
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_mapping(
         SECRET_KEY='dev',
@@ -13,24 +14,68 @@ def create_app(test_config=None):
     )
 
     if test_config is None:
-        # load the instance config, if it exists, when not testing
         app.config.from_pyfile('config.py', silent=True)
     else:
-        # load the test config if passed in
         app.config.from_mapping(test_config)
 
-    # ensure the instance folder exists
     os.makedirs(app.instance_path, exist_ok=True)
 
-    # a simple page that says hello
-    @app.route('/hello')
-    def hello():
-        return 'Hello, World!'
+    project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
+    gifs_dir = os.path.join(project_root, 'gifs')
+    files_dir = os.path.join(project_root, 'files')
+
+    def build_gif_layout():
+        gif_names = sorted(os.listdir(gifs_dir))
+        positions = [
+            (8, 10, 130, -8),
+            (22, 62, 150, 10),
+            (18, 18, 120, 12),
+            (40, 8, 160, -14),
+            (57, 70, 140, 6),
+            (54, 24, 180, -10),
+            (70, 48, 120, 18),
+            (11, 80, 110, -20),
+            (33, 82, 140, 12),
+            (68, 10, 130, 16),
+            (48, 55, 160, -8),
+            (76, 22, 110, 9),
+            (26, 52, 150, -5),
+            (60, 68, 125, 14),
+            (12, 42, 115, 10),
+            (82, 60, 120, -12),
+        ]
+
+        layout = []
+        for idx, name in enumerate(gif_names[:len(positions)]):
+            top, left, size, rotate = positions[idx]
+            layout.append({
+                'filename': name,
+                'top': top,
+                'left': left,
+                'size': size,
+                'rotate': rotate,
+            })
+        return layout
+
+    @app.route('/')
+    def home():
+        gifs = build_gif_layout()
+        return render_template('home.html', gifs=gifs)
+
+    @app.route('/cv')
+    def cv_page():
+        return render_template('cv.html')
+
+    @app.route('/files/CV.pdf')
+    def serve_cv():
+        return send_from_directory(files_dir, 'CV.pdf', as_attachment=False)
+
+    @app.route('/gifs/<path:filename>')
+    def serve_gif(filename):
+        return send_from_directory(gifs_dir, filename)
 
     db.init_app(app)
-    app.register_blueprint(auth.bp)
-
-    app.register_blueprint(blog.bp)
-    app.add_url_rule('/', endpoint='index')
+    app.register_blueprint(auth.bp, url_prefix='/auth')
+    app.register_blueprint(blog.bp, url_prefix='/blog')
 
     return app
