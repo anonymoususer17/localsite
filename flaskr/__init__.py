@@ -23,6 +23,9 @@ def create_app(test_config=None):
     project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
     gifs_dir = os.path.join(project_root, 'gifs')
     files_dir = os.path.join(project_root, 'files')
+    loading_dir = os.path.join(project_root, 'loading')
+    pix_dir = os.path.join(project_root, 'pix')
+    space_impact_dir = os.path.join(project_root, 'space-impact-web')
 
     def build_gif_layout():
         gif_names = sorted(os.listdir(gifs_dir))
@@ -65,6 +68,33 @@ def create_app(test_config=None):
     @app.route('/game/')
     def game_page():
         return render_template('game.html')
+
+    @app.route('/space-impact-web/')
+    def space_impact_page():
+        return send_from_directory(space_impact_dir, 'index.html')
+
+    @app.route('/space-impact-web/<path:filename>')
+    def space_impact_asset(filename):
+        return send_from_directory(space_impact_dir, filename)
+
+    @app.route('/inspiration-derivation/')
+    def inspiration_derivation_page():
+        supported_extensions = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.avif'}
+        images = [
+            name for name in os.listdir(pix_dir)
+            if os.path.isfile(os.path.join(pix_dir, name))
+            and os.path.splitext(name)[1].lower() in supported_extensions
+        ]
+        random.shuffle(images)
+        return render_template('inspiration_derivation.html', images=images)
+
+    @app.route('/pix/<path:filename>')
+    def serve_pix(filename):
+        return send_from_directory(pix_dir, filename)
+
+    @app.route('/loading/<path:filename>')
+    def serve_loading_asset(filename):
+        return send_from_directory(loading_dir, filename)
 
     @app.route('/cv')
     def cv_page():

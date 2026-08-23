@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inspiration Derivation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='gallery.css', v=2) }}">
+  </head>
+  <body class="gallery-loading">
+    <div class="gallery-loader" id="gallery-loader" role="status" aria-label="Loading gallery">
+      <img src="{{ url_for('serve_loading_asset', filename='dpt_flat.png') }}" alt="">
+    </div>
+    <main>
+      <h1 class="sr-only">Inspiration Derivation</h1>
+      <div class="gallery" id="gallery">
+        {% for image in images %}
+          <button class="gallery-item" type="button" aria-label="Expand {{ image }}">
+            <img src="{{ url_for('serve_pix', filename=image) }}" alt="{{ image }}" loading="eager">
+          </button>
+        {% else %}
+          <p class="empty-gallery">Put image files in the <code>pix</code> folder to display them here.</p>
+        {% endfor %}
+      </div>
+    </main>
+
+    <a class="home-link" href="{{ url_for('home') }}">Back to home</a>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Expanded image">
+      <button class="close-lightbox" type="button" aria-label="Close expanded image">&times;</button>
+      <img id="expanded-image" src="" alt="">
+    </dialog>
+
+    <script src="{{ url_for('static', filename='gallery.js', v=2) }}"></script>
+  </body>
+</html>

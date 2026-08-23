@@ -46,11 +46,188 @@
         place-items: center;
       }
 
+      .inspiration-link {
+        position: absolute;
+        z-index: 3;
+        top: 76%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 0;
+        background: transparent;
+        text-shadow: 0 2px 0 #fff, 0 0 8px #fff;
+        white-space: nowrap;
+      }
+
+      .job-callout {
+        --orbit-x: 175px;
+        --orbit-y: 52px;
+        --orbit-dx: 124px;
+        --orbit-dy: 37px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-width: 420px;
+        min-height: 120px;
+        padding: 16px 45px;
+        background: transparent;
+      }
+
+      .job-arrow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        color: #e53935;
+        font-size: 62px;
+        font-weight: 900;
+        line-height: 1;
+        text-shadow: 0 2px 0 #fff;
+        pointer-events: none;
+        animation: orbit-arrow 3.2s linear infinite;
+      }
+
+      .job-arrow.right { animation-delay: -1.6s; }
+
+      @keyframes orbit-arrow {
+        0% { transform: translate(-50%, -50%) translate(var(--orbit-x), 0) rotate(180deg); }
+        12.5% { transform: translate(-50%, -50%) translate(var(--orbit-dx), var(--orbit-dy)) rotate(225deg); }
+        25% { transform: translate(-50%, -50%) translate(0, var(--orbit-y)) rotate(270deg); }
+        37.5% { transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-dx)), var(--orbit-dy)) rotate(315deg); }
+        50% { transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-x)), 0) rotate(0deg); }
+        62.5% { transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-dx)), calc(-1 * var(--orbit-dy))) rotate(45deg); }
+        75% { transform: translate(-50%, -50%) translate(0, calc(-1 * var(--orbit-y))) rotate(90deg); }
+        87.5% { transform: translate(-50%, -50%) translate(var(--orbit-dx), calc(-1 * var(--orbit-dy))) rotate(135deg); }
+        100% { transform: translate(-50%, -50%) translate(var(--orbit-x), 0) rotate(180deg); }
+      }
+
+      .click-label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        color: #e53935;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        pointer-events: none;
+        animation: orbit-label 4s linear infinite;
+      }
+
+      @keyframes orbit-label {
+        0% { transform: translate(-50%, -50%) translate(var(--orbit-x), 0); }
+        12.5% { transform: translate(-50%, -50%) translate(var(--orbit-dx), var(--orbit-dy)); }
+        25% { transform: translate(-50%, -50%) translate(0, var(--orbit-y)); }
+        37.5% { transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-dx)), var(--orbit-dy)); }
+        50% { transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-x)), 0); }
+        62.5% { transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-dx)), calc(-1 * var(--orbit-dy))); }
+        75% { transform: translate(-50%, -50%) translate(0, calc(-1 * var(--orbit-y))); }
+        87.5% { transform: translate(-50%, -50%) translate(var(--orbit-dx), calc(-1 * var(--orbit-dy))); }
+        100% { transform: translate(-50%, -50%) translate(var(--orbit-x), 0); }
+      }
+
+      .games-wheel {
+        position: absolute;
+        z-index: 3;
+        top: 7vh;
+        left: 50%;
+        width: 440px;
+        height: 280px;
+        transform: translateX(-50%);
+        display: grid;
+        place-items: center;
+      }
+
+      .games-trigger {
+        position: relative;
+        z-index: 2;
+        width: auto;
+        height: auto;
+        padding: 10px;
+        border: 0;
+        background: transparent;
+        color: #1a73e8;
+        font: bold 22px Arial, Helvetica, sans-serif;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
+        text-shadow: 0 2px 0 #fff;
+      }
+
+      .wheel-options {
+        position: absolute;
+        inset: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.45) rotate(25deg);
+        transition: opacity 150ms ease, transform 220ms ease, visibility 150ms;
+      }
+
+      .games-wheel:hover .wheel-options,
+      .games-wheel:focus-within .wheel-options {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1) rotate(0);
+      }
+
+      .game-option {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        min-height: 0;
+        padding: 8px;
+        border: 0;
+        background: transparent;
+        color: #000080;
+        font-size: 19px;
+        font-weight: bold;
+        text-align: center;
+        white-space: nowrap;
+        text-shadow: 0 2px 0 #fff, 0 0 8px #fff;
+        box-shadow: none;
+      }
+
+      .game-option:hover,
+      .game-option:focus-visible {
+        background: transparent;
+        color: #e53935;
+      }
+
+      .game-option.bow { top: 8px; left: 50%; transform: translateX(-50%); }
+      .game-option.space { top: 54px; left: 30px; transform: rotate(-4deg); }
+
       a {
         color: var(--link);
         text-decoration: underline;
         font-size: 22px;
         text-underline-offset: 4px;
+      }
+
+      @media (max-width: 560px) {
+        .games-wheel { top: 4vh; width: 320px; height: 230px; }
+        .games-trigger { font-size: 19px; }
+        .game-option { min-width: 126px; font-size: 14px; }
+        .game-option.bow { top: 7px; }
+        .game-option.space { top: 52px; left: 5px; }
+        .job-callout { --orbit-x: 148px; --orbit-y: 48px; --orbit-dx: 105px; --orbit-dy: 34px; min-width: 330px; gap: 4px; padding: 12px 38px; }
+        .job-callout a { font-size: 17px; text-align: center; }
+        .job-arrow { font-size: 45px; }
+        .inspiration-link { top: 80%; font-size: 17px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .job-arrow { animation: none; opacity: 1; }
+        .job-arrow:not(.right) { transform: translate(-50%, -50%) translateX(calc(-1 * var(--orbit-x))); }
+        .job-arrow.right { transform: translate(-50%, -50%) translateX(var(--orbit-x)) rotate(180deg); }
+        .click-label { transform: translate(-50%, -50%) translateY(calc(-1 * var(--orbit-y))); }
+        .click-label { animation: none; }
+        .wheel-options { transition: none; }
       }
     </style>
   </head>
@@ -66,12 +243,23 @@
       {% endfor %}
     </div>
 
+    <section class="games-wheel" aria-label="Games menu">
+      <button class="games-trigger" type="button" aria-label="Show games">games</button>
+      <nav class="wheel-options" aria-label="Games">
+        <a class="game-option bow" href="{{ url_for('game_page') }}">bow &amp; arrow</a>
+        <a class="game-option space" href="{{ url_for('space_impact_page') }}">space impact</a>
+      </nav>
+    </section>
+
     <div class="center">
-      <div>
+      <div class="job-callout">
+        <span class="click-label">click it</span>
+        <span class="job-arrow" aria-hidden="true">&#10132;</span>
         <a href="{{ url_for('cv_page') }}">yes, i am looking for a job</a>
-        <br>
-        <a href="{{ url_for('game_page') }}">bow and arrow</a>
+        <span class="job-arrow right" aria-hidden="true">&#10132;</span>
       </div>
     </div>
+
+    <a class="inspiration-link" href="{{ url_for('inspiration_derivation_page') }}">inspiration derivation</a>
   </body>
 </html>

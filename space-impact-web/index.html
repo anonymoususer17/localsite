@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <title>Space Impact Web</title>
+</head>
+
+<body>
+    <main class="win-window" aria-label="Space Impact game">
+        <div class="title-bar">
+            <span>Space Impact</span>
+            <span class="window-buttons" aria-hidden="true">— □ ×</span>
+        </div>
+        <div class="menu-bar">
+            <img src="./img/logo.png" alt="Space Impact" id="logo">
+            <div class="toggle-container">
+                <span>On-screen buttons</span>
+                <div class="toggle" role="switch" aria-checked="false" tabindex="0">
+                    <div class="toggle-ball"></div>
+                </div>
+            </div>
+        </div>
+        <div class="game-frame" id="game">
+            <canvas id="canvas-bg">Your browser doesn't support HTML Canvas</canvas>
+            <canvas id="canvas-main"></canvas>
+            <button id="pause-button">Pause</button>
+            <button class="ingame-button" id="play">Play</button>
+            <button class="ingame-button" id="exit">Exit</button>
+            <div class="buttons-onscreen" oncontextmenu="return false">
+                <button type="button" id="button-left" class="button"><img src="./img/buttonLeft.png" alt="Move left"></button>
+                <button type="button" id="button-up" class="button"><img src="./img/buttonUp.png" alt="Move up"></button>
+                <button type="button" id="button-right" class="button"><img src="./img/buttonRight.png" alt="Move right"></button>
+                <button type="button" id="button-down" class="button"><img src="./img/buttonDown.png" alt="Move down"></button>
+                <button type="button" id="button-fire" class="button"><img src="./img/buttonFire.png" alt="Fire"></button>
+                <button type="button" id="button-x" class="button"><img src="./img/buttonX.png" alt="Special attack"></button>
+            </div>
+        </div>
+        <div id="info">
+            <h2 class="info-head">Controls:</h2>
+            <div class="controls">
+                <div class="control-wrapper">
+                    <div class="action">Move:</div>
+                    <img id="arrows" src="./img/arrowKeys.png" alt="arrow keys">
+                </div>
+                <div class="control-wrapper">
+                    <div class="action">Fire:</div>
+                    <img id="space" src="./img/spacebar.png" alt="spacebar">
+                </div>
+                <div class="control-wrapper">
+                    <div class="action">Special:</div>
+                    <img id="xKey" src="./img/special.png" alt="X key">
+                </div>
+            </div>
+            <p class="desc">Shoot down the enemy ships and survive all 8 levels. Hold Space or Fire for rapid fire.</p>
+        </div>
+        <p class="status">Hold Space or the Fire button to shoot continuously.</p>
+        <p class="credit">A modified version of <a href="https://github.com/sidsinr/space-impact-web">Space Impact Web</a>.</p>
+        <a class="home-link" href="/">Return to home</a>
+    </main>
+
+    <script>
+        const toggleBar = document.querySelector(".toggle");
+        const toggleBall = document.querySelector(".toggle-ball");
+        const buttons = document.querySelector(".buttons-onscreen");
+        const info = document.querySelector("#info");
+        let flag = false;
+        toggleBar.addEventListener("click", () => {
+            toggleBar.classList.toggle("toggle-on");
+            toggleBall.classList.toggle("toggle-ball-on");
+            flag = !flag;
+            toggleBar.setAttribute("aria-checked", String(flag));
+            if (flag) {
+                buttons.style.display = "inline-block";
+                info.style.display = "none";
+            } else {
+                buttons.style.display = "none";
+                info.style.display = "inline-block";
+            }
+        });
+        toggleBar.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                toggleBar.click();
+            }
+        });
+    </script>
+
+    <script src="game.js"></script>
+
+</body>
+
+</html>
