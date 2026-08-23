@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Inspiration Derivation</title>
+    <title>{{ title }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='gallery.css', v=2) }}">
   </head>
   <body class="gallery-loading">
@@ -11,11 +11,11 @@
       <img src="{{ url_for('serve_loading_asset', filename='dpt_flat.png') }}" alt="">
     </div>
     <main>
-      <h1 class="sr-only">Inspiration Derivation</h1>
+      <h1 class="sr-only">{{ title }}</h1>
       <div class="gallery" id="gallery">
         {% for image in images %}
           <button class="gallery-item" type="button" aria-label="Expand {{ image }}">
-            <img src="{{ url_for('serve_pix', filename=image) }}" alt="{{ image }}" loading="eager">
+            <img src="{{ url_for(image_endpoint, filename=image) }}" alt="{{ image }}" loading="eager">
           </button>
         {% else %}
           <p class="empty-gallery">Put image files in the <code>pix</code> folder to display them here.</p>

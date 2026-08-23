@@ -21,10 +21,12 @@ def create_app(test_config=None):
     os.makedirs(app.instance_path, exist_ok=True)
 
     project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
-    gifs_dir = os.path.join(project_root, 'gifs')
-    files_dir = os.path.join(project_root, 'files')
-    loading_dir = os.path.join(project_root, 'loading')
-    pix_dir = os.path.join(project_root, 'pix')
+    resources_dir = os.path.join(project_root, 'resources')
+    gifs_dir = os.path.join(resources_dir, 'gifs')
+    files_dir = os.path.join(resources_dir, 'files')
+    loading_dir = os.path.join(resources_dir, 'loading')
+    inspiration_dir = os.path.join(resources_dir, 'inspo')
+    life_dir = os.path.join(resources_dir, 'life')
     space_impact_dir = os.path.join(project_root, 'space-impact-web')
 
     def build_gif_layout():
@@ -77,20 +79,41 @@ def create_app(test_config=None):
     def space_impact_asset(filename):
         return send_from_directory(space_impact_dir, filename)
 
-    @app.route('/inspiration-derivation/')
-    def inspiration_derivation_page():
+    def gallery_images(directory):
         supported_extensions = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.avif'}
         images = [
-            name for name in os.listdir(pix_dir)
-            if os.path.isfile(os.path.join(pix_dir, name))
+            name for name in os.listdir(directory)
+            if os.path.isfile(os.path.join(directory, name))
             and os.path.splitext(name)[1].lower() in supported_extensions
         ]
         random.shuffle(images)
-        return render_template('inspiration_derivation.html', images=images)
+        return images
 
-    @app.route('/pix/<path:filename>')
-    def serve_pix(filename):
-        return send_from_directory(pix_dir, filename)
+    @app.route('/inspiration-derivation/')
+    def inspiration_derivation_page():
+        return render_template(
+            'inspiration_derivation.html',
+            title='Inspiration Derivation',
+            images=gallery_images(inspiration_dir),
+            image_endpoint='serve_inspiration_image',
+        )
+
+    @app.route('/life-inspo/')
+    def life_inspo_page():
+        return render_template(
+            'inspiration_derivation.html',
+            title='Life Inspo',
+            images=gallery_images(life_dir),
+            image_endpoint='serve_life_image',
+        )
+
+    @app.route('/inspo/<path:filename>')
+    def serve_inspiration_image(filename):
+        return send_from_directory(inspiration_dir, filename)
+
+    @app.route('/life/<path:filename>')
+    def serve_life_image(filename):
+        return send_from_directory(life_dir, filename)
 
     @app.route('/loading/<path:filename>')
     def serve_loading_asset(filename):

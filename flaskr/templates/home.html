@@ -46,17 +46,62 @@
         place-items: center;
       }
 
-      .inspiration-link {
+      .visuals-wheel {
         position: absolute;
         z-index: 3;
-        top: 76%;
+        top: 68%;
         left: 50%;
-        transform: translate(-50%, -50%);
-        padding: 0;
-        background: transparent;
-        text-shadow: 0 2px 0 #fff, 0 0 8px #fff;
-        white-space: nowrap;
+        width: 440px;
+        height: 230px;
+        transform: translateX(-50%);
+        display: grid;
+        place-items: center;
       }
+
+      .visuals-trigger {
+        position: relative;
+        z-index: 2;
+        padding: 10px;
+        border: 0;
+        background: transparent;
+        color: #1a73e8;
+        font: bold 22px Arial, Helvetica, sans-serif;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-shadow: 0 2px 0 #fff, 0 0 8px #fff;
+        cursor: pointer;
+      }
+
+      .visual-options {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.45) rotate(-20deg);
+        transition: opacity 150ms ease, transform 220ms ease, visibility 150ms;
+      }
+
+      .visuals-wheel:hover .visual-options,
+      .visuals-wheel:focus-within .visual-options {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1) rotate(0);
+      }
+
+      .visual-option {
+        position: absolute;
+        padding: 8px;
+        color: #000080;
+        font-size: 19px;
+        font-weight: bold;
+        white-space: nowrap;
+        text-shadow: 0 2px 0 #fff, 0 0 8px #fff;
+      }
+
+      .visual-option:hover,
+      .visual-option:focus-visible { color: #e53935; }
+      .visual-option.inspiration { top: 12px; left: 50%; transform: translateX(-50%); }
+      .visual-option.life { top: 65px; left: 42px; transform: rotate(4deg); }
 
       .job-callout {
         --orbit-x: 175px;
@@ -218,7 +263,11 @@
         .job-callout { --orbit-x: 148px; --orbit-y: 48px; --orbit-dx: 105px; --orbit-dy: 34px; min-width: 330px; gap: 4px; padding: 12px 38px; }
         .job-callout a { font-size: 17px; text-align: center; }
         .job-arrow { font-size: 45px; }
-        .inspiration-link { top: 80%; font-size: 17px; }
+        .visuals-wheel { top: 70%; width: 320px; height: 210px; }
+        .visuals-trigger { font-size: 19px; }
+        .visual-option { font-size: 14px; }
+        .visual-option.inspiration { top: 12px; }
+        .visual-option.life { top: 58px; left: 16px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -227,7 +276,7 @@
         .job-arrow.right { transform: translate(-50%, -50%) translateX(var(--orbit-x)) rotate(180deg); }
         .click-label { transform: translate(-50%, -50%) translateY(calc(-1 * var(--orbit-y))); }
         .click-label { animation: none; }
-        .wheel-options { transition: none; }
+        .wheel-options, .visual-options { transition: none; }
       }
     </style>
   </head>
@@ -260,6 +309,12 @@
       </div>
     </div>
 
-    <a class="inspiration-link" href="{{ url_for('inspiration_derivation_page') }}">inspiration derivation</a>
+    <section class="visuals-wheel" aria-label="Visuals menu">
+      <button class="visuals-trigger" type="button" aria-label="Show visuals">visuals</button>
+      <nav class="visual-options" aria-label="Visual galleries">
+        <a class="visual-option inspiration" href="{{ url_for('inspiration_derivation_page') }}">inspiration derivation</a>
+        <a class="visual-option life" href="{{ url_for('life_inspo_page') }}">life inspo</a>
+      </nav>
+    </section>
   </body>
 </html>
