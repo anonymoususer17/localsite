@@ -62,6 +62,10 @@ def create_app(test_config=None):
         gifs = build_gif_layout()
         return render_template('home.html', gifs=gifs)
 
+    @app.route('/game/')
+    def game_page():
+        return render_template('game.html')
+
     @app.route('/cv')
     def cv_page():
         return render_template('cv.html')

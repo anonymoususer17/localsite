@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bow and Arrow - In Search of the Greatest Archer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+  </head>
+  <body>
+    <main class="win-window" aria-label="Bow and Arrow game">
+      <div class="title-bar"><span>Bow &amp; Arrow</span><span class="window-buttons">— □ ×</span></div>
+      <nav class="menu-bar" aria-label="Game menu">
+        <button type="button" data-menu="file">File</button>
+        <button type="button" data-menu="options">Options</button>
+        <button type="button" data-menu="help">Help</button>
+      </nav>
+      <section class="hud">
+        <div>Score: <strong id="score">0</strong></div>
+        <div>High Score: <strong id="high-score">0</strong></div>
+        <div id="level-name">Level 1: Target Practice</div>
+        <div class="lives" id="lives" aria-label="Arrows remaining"></div>
+      </section>
+      <div class="game-frame">
+        <canvas id="game-canvas" width="800" height="500" tabindex="0" aria-label="Bow and Arrow playfield"></canvas>
+        <div class="boss-health" id="boss-health" hidden><span id="boss-health-fill"></span></div>
+        <div class="title-screen" id="title-screen">
+          <div class="scroll">
+            <h1>Bow and Arrow</h1>
+            <p class="version">Version 1.03 Unabridged</p>
+            <p class="subtitle">In Search of the<br><b>GREATEST Archer</b></p>
+            <p class="credit">Copyright © 1992 John Di Troia</p>
+            <label class="level-picker" for="level-select">Choose level:
+              <select id="level-select"></select>
+            </label>
+            <button id="start-button" type="button">Begin Quest</button>
+          </div>
+        </div>
+        <div class="pause-screen" id="pause-screen" hidden><p>Game Paused</p><button id="resume-button" type="button">Resume</button></div>
+        <div class="level-screen" id="level-screen" hidden>
+          <div class="level-card">
+            <h2 id="level-result">Level Complete!</h2>
+            <p id="level-result-text">Your aim is true.</p>
+            <button id="next-level-button" type="button">Next Level</button>
+          </div>
+        </div>
+      </div>
+      <p class="status" id="status">Press and hold the left mouse button to fire a rapid stream of arrows.</p>
+      <a class="home-link" href="{{ url_for('home') }}">Return to home</a>
+    </main>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+  </body>
+</html>
