@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Home</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon.png') }}">
     <style>
       :root {
         --bg: #ffffff;
@@ -21,8 +22,18 @@
         overflow: hidden;
       }
 
+      .bubble-field {
+        position: fixed;
+        z-index: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
       .gif-layer {
         position: absolute;
+        z-index: 1;
         inset: 0;
         pointer-events: none;
         overflow: hidden;
@@ -40,10 +51,35 @@
 
       .center {
         position: relative;
-        z-index: 1;
+        z-index: 2;
         min-height: 100vh;
         display: grid;
         place-items: center;
+      }
+
+      .work-phoenix {
+        position: absolute;
+        z-index: 4;
+        top: 50%;
+        left: clamp(12px, 3.5vw, 58px);
+        width: clamp(210px, 25vw, 340px);
+        aspect-ratio: 1;
+        transform: translateY(-50%);
+        border-radius: 42%;
+        cursor: pointer;
+        filter: drop-shadow(0 0 10px rgba(255, 94, 0, 0.35));
+      }
+
+      .work-phoenix canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .work-phoenix:focus-visible {
+        outline: 3px solid #1a73e8;
+        outline-offset: 5px;
       }
 
       .visuals-wheel {
@@ -61,15 +97,66 @@
       .visuals-trigger {
         position: relative;
         z-index: 2;
+        isolation: isolate;
         padding: 10px;
         border: 0;
         background: transparent;
         color: #1a73e8;
         font: bold 22px Arial, Helvetica, sans-serif;
-        text-decoration: underline;
-        text-underline-offset: 4px;
+        text-decoration: none;
         text-shadow: 0 2px 0 #fff, 0 0 8px #fff;
         cursor: pointer;
+      }
+
+      .visuals-trigger .trigger-label {
+        position: relative;
+        z-index: 2;
+      }
+
+      .photo-flash {
+        position: absolute;
+        z-index: 1;
+        top: var(--flash-y);
+        left: var(--flash-x);
+        width: 78px;
+        height: 58px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle, #fff 0 18%, rgba(255, 255, 255, 0.96) 28%, rgba(190, 225, 255, 0.62) 48%, transparent 72%);
+        animation: camera-flash 4.6s steps(1, end) infinite;
+        animation-delay: var(--flash-delay);
+      }
+
+      .photo-flash::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 30px;
+        height: 30px;
+        border: 2px solid rgba(117, 178, 255, 0.7);
+        border-radius: 50%;
+        box-shadow: 0 0 16px 6px rgba(255, 255, 255, 0.9);
+        animation: flash-ring 4.6s ease-out infinite;
+        animation-delay: var(--flash-delay);
+      }
+
+      .photo-flash:nth-of-type(1) { --flash-x: 24%; --flash-y: 38%; --flash-delay: -0.25s; }
+      .photo-flash:nth-of-type(2) { --flash-x: 45%; --flash-y: 66%; --flash-delay: -1.3s; }
+      .photo-flash:nth-of-type(3) { --flash-x: 67%; --flash-y: 34%; --flash-delay: -2.4s; }
+      .photo-flash:nth-of-type(4) { --flash-x: 79%; --flash-y: 64%; --flash-delay: -3.45s; }
+
+      @keyframes camera-flash {
+        0%, 5%, 8%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+        6%, 9% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        7%, 10% { opacity: 0.18; transform: translate(-50%, -50%) scale(1.25); }
+      }
+
+      @keyframes flash-ring {
+        0%, 5% { opacity: 0; transform: translate(-50%, -50%) scale(0.25); }
+        6% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.4); }
+        12% { opacity: 0; transform: translate(-50%, -50%) scale(2.5); }
+        100% { opacity: 0; transform: translate(-50%, -50%) scale(2.5); }
       }
 
       .visual-options {
@@ -188,6 +275,7 @@
       .games-trigger {
         position: relative;
         z-index: 2;
+        isolation: isolate;
         width: auto;
         height: auto;
         padding: 10px;
@@ -195,10 +283,57 @@
         background: transparent;
         color: #1a73e8;
         font: bold 22px Arial, Helvetica, sans-serif;
-        text-decoration: underline;
-        text-underline-offset: 4px;
+        text-decoration: none;
         cursor: pointer;
         text-shadow: 0 2px 0 #fff;
+      }
+
+      .games-trigger .trigger-label {
+        position: relative;
+        z-index: 2;
+      }
+
+      .game-explosion {
+        position: absolute;
+        z-index: 1;
+        top: var(--burst-y);
+        left: var(--burst-x);
+        width: 76px;
+        height: 76px;
+        pointer-events: none;
+        background:
+          radial-gradient(circle, #fff59d 0 8%, #ffd740 18%, #ff6d00 38%, rgba(229, 57, 53, 0.78) 50%, transparent 69%);
+        clip-path: polygon(50% 0, 59% 27%, 80% 7%, 74% 35%, 100% 38%, 76% 52%, 96% 72%, 67% 67%, 64% 100%, 49% 73%, 28% 96%, 34% 65%, 2% 68%, 27% 49%, 4% 30%, 34% 34%);
+        animation: game-explosion 2.8s ease-out infinite;
+        animation-delay: var(--burst-delay);
+      }
+
+      .game-explosion::after {
+        content: "";
+        position: absolute;
+        inset: 18px 7px;
+        border-radius: 50%;
+        border: 4px solid rgba(95, 74, 62, 0.38);
+        animation: explosion-smoke 2.8s ease-out infinite;
+        animation-delay: var(--burst-delay);
+      }
+
+      .game-explosion:nth-of-type(1) { --burst-x: 25%; --burst-y: 42%; --burst-delay: -0.2s; }
+      .game-explosion:nth-of-type(2) { --burst-x: 47%; --burst-y: 62%; --burst-delay: -0.85s; }
+      .game-explosion:nth-of-type(3) { --burst-x: 68%; --burst-y: 35%; --burst-delay: -1.5s; }
+      .game-explosion:nth-of-type(4) { --burst-x: 78%; --burst-y: 68%; --burst-delay: -2.15s; }
+
+      @keyframes game-explosion {
+        0%, 12% { opacity: 0; transform: translate(-50%, -50%) scale(0.08) rotate(0); }
+        18% { opacity: 1; transform: translate(-50%, -50%) scale(0.55) rotate(8deg); }
+        34% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.12) rotate(18deg); }
+        55%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.48) rotate(26deg); }
+      }
+
+      @keyframes explosion-smoke {
+        0%, 24% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+        35% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.8); }
+        68%, 100% { opacity: 0; transform: translate(-50%, -75%) scale(1.7); }
       }
 
       .wheel-options {
@@ -255,6 +390,7 @@
       }
 
       @media (max-width: 560px) {
+        .work-phoenix { left: -42px; width: 190px; opacity: 0.82; }
         .games-wheel { top: 4vh; width: 320px; height: 230px; }
         .games-trigger { font-size: 19px; }
         .game-option { min-width: 126px; font-size: 14px; }
@@ -276,11 +412,16 @@
         .job-arrow.right { transform: translate(-50%, -50%) translateX(var(--orbit-x)) rotate(180deg); }
         .click-label { transform: translate(-50%, -50%) translateY(calc(-1 * var(--orbit-y))); }
         .click-label { animation: none; }
+        .game-explosion,
+        .game-explosion::after,
+        .photo-flash,
+        .photo-flash::after { animation: none; opacity: 0.35; transform: translate(-50%, -50%) scale(0.8); }
         .wheel-options, .visual-options { transition: none; }
       }
     </style>
   </head>
   <body>
+    <canvas class="bubble-field" id="bubble-field" aria-hidden="true"></canvas>
     <div class="gif-layer" aria-hidden="true">
       {% for gif in gifs %}
         <img
@@ -292,8 +433,24 @@
       {% endfor %}
     </div>
 
+    <a
+      class="work-phoenix"
+      href="https://github.com/anonymoususer17"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open my work on GitHub in a new tab"
+    >
+      <canvas id="work-phoenix-canvas" aria-hidden="true"></canvas>
+    </a>
+
     <section class="games-wheel" aria-label="Games menu">
-      <button class="games-trigger" type="button" aria-label="Show games">games</button>
+      <button class="games-trigger" type="button" aria-label="Show games">
+        <span class="game-explosion" aria-hidden="true"></span>
+        <span class="game-explosion" aria-hidden="true"></span>
+        <span class="game-explosion" aria-hidden="true"></span>
+        <span class="game-explosion" aria-hidden="true"></span>
+        <span class="trigger-label">games</span>
+      </button>
       <nav class="wheel-options" aria-label="Games">
         <a class="game-option bow" href="{{ url_for('game_page') }}">bow &amp; arrow</a>
         <a class="game-option space" href="{{ url_for('space_impact_page') }}">space impact</a>
@@ -310,11 +467,19 @@
     </div>
 
     <section class="visuals-wheel" aria-label="Visuals menu">
-      <button class="visuals-trigger" type="button" aria-label="Show visuals">visuals</button>
+      <button class="visuals-trigger" type="button" aria-label="Show visuals">
+        <span class="photo-flash" aria-hidden="true"></span>
+        <span class="photo-flash" aria-hidden="true"></span>
+        <span class="photo-flash" aria-hidden="true"></span>
+        <span class="photo-flash" aria-hidden="true"></span>
+        <span class="trigger-label">visuals</span>
+      </button>
       <nav class="visual-options" aria-label="Visual galleries">
         <a class="visual-option inspiration" href="{{ url_for('inspiration_derivation_page') }}">inspiration derivation</a>
         <a class="visual-option life" href="{{ url_for('life_inspo_page') }}">life inspo</a>
       </nav>
     </section>
+    <script src="{{ url_for('static', filename='bubble-field.js') }}"></script>
+    <script src="{{ url_for('static', filename='work-phoenix.js') }}"></script>
   </body>
 </html>
