@@ -71,6 +71,10 @@ def create_app(test_config=None):
     def game_page():
         return render_template('game.html')
 
+    @app.route('/dice/')
+    def dice_page():
+        return render_template('dice.html')
+
     @app.route('/space-impact-web/')
     def space_impact_page():
         return send_from_directory(space_impact_dir, 'index.html')

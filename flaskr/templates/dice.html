@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dice Roller</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dice.css') }}">
+  </head>
+  <body>
+    <main class="dice-app">
+      <header>
+        <a href="{{ url_for('home') }}" class="back" aria-label="Return home">&larr; home</a>
+        <div>
+          <p class="eyebrow">THE LITTLE DICE TABLE</p>
+          <h1>Choose your fate.</h1>
+        </div>
+        <button class="sound" id="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle sound">sound on</button>
+      </header>
+
+      <section class="table" aria-label="Dice rolling table">
+        <div class="felt-grain" aria-hidden="true"></div>
+        <canvas id="dice-canvas" aria-label="3D die. Click or press space to roll." tabindex="0"></canvas>
+        <div class="result" aria-live="polite">
+          <span id="result-label">READY</span>
+          <strong id="result-value">—</strong>
+        </div>
+        <p class="hint" id="roll-hint">Click the die or press space to roll</p>
+      </section>
+
+      <section class="tray" aria-label="Choose a die">
+        <p>YOUR DICE</p>
+        <div class="dice-picker" role="radiogroup" aria-label="Die type">
+          <button type="button" data-sides="4" role="radio">D4</button>
+          <button type="button" data-sides="6" role="radio" aria-checked="true" class="selected">D6</button>
+          <button type="button" data-sides="8" role="radio">D8</button>
+          <button type="button" data-sides="10" role="radio">D10</button>
+          <button type="button" data-sides="100" role="radio">D%</button>
+          <button type="button" data-sides="12" role="radio">D12</button>
+          <button type="button" data-sides="20" role="radio">D20</button>
+        </div>
+      </section>
+    </main>
+    <script>
+      window.addEventListener("error", function (event) {
+        var label = document.getElementById("result-label");
+        var hint = document.getElementById("roll-hint");
+        if (label) label.textContent = "RENDERER ERROR";
+        if (hint) hint.textContent = event.message || "The 3D renderer could not start.";
+      });
+      window.addEventListener("unhandledrejection", function (event) {
+        var label = document.getElementById("result-label");
+        var hint = document.getElementById("roll-hint");
+        if (label) label.textContent = "RENDERER ERROR";
+        if (hint) hint.textContent = String(event.reason && event.reason.message || event.reason);
+      });
+    </script>
+    <script type="module" src="{{ url_for('static', filename='dice.js') }}"
+      onload="document.getElementById('dice-canvas').dataset.moduleStatus='loaded'"
+      onerror="document.getElementById('dice-canvas').dataset.moduleStatus='failed'">
+    </script>
+  </body>
+</html>
